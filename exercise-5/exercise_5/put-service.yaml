@@ -1,0 +1,15 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: put-service
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - image: docker.io/samsamdocker3/put-service
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DATABASE_URI
+              value: "mongodb://mongo:27017"

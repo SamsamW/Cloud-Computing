@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: put-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: put-service
+  template:
+    metadata:
+      labels:
+        app: put-service
+    spec:
+      containers:
+        - name: put-service
+          image: samsamdocker3/put-service
+          imagePullPolicy: Always
+          env:
+            - name: TZ
+              value: Europe/Berlin
+            - name: DATABASE_URI
+              value: mongodb://mongo:27017
+          ports:
+            - containerPort: 3030

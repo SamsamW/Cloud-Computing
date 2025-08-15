@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delete-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: delete-service
+  template:
+    metadata:
+      labels:
+        app: delete-service
+    spec:
+      containers:
+        - name: delete-service
+          image: samsamdocker3/delete-service
+          imagePullPolicy: Always
+          env:
+            - name: TZ
+              value: Europe/Berlin
+            - name: DATABASE_URI
+              value: mongodb://mongo:27017
+          ports:
+            - containerPort: 3030

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: get-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: get-service
+  template:
+    metadata:
+      labels:
+        app: get-service
+    spec:
+      containers:
+        - name: get-service
+          image: samsamdocker3/get-service
+          imagePullPolicy: Always
+          env:
+            - name: TZ
+              value: Europe/Berlin
+            - name: DATABASE_URI
+              value: mongodb://mongo:27017
+          ports:
+            - containerPort: 3030

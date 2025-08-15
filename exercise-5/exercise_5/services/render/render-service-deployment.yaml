@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: render-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: render-service
+  template:
+    metadata:
+      labels:
+        app: render-service
+    spec:
+      containers:
+        - name: render-service
+          image: samsamdocker3/render-service
+          imagePullPolicy: Always
+          env:
+            - name: TZ
+              value: Europe/Berlin
+            - name: DATABASE_URI
+              value: mongodb://mongo:27017
+          ports:
+            - containerPort: 3030
